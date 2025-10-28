@@ -29,7 +29,7 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.14.3
-Release: 96%{?dist}.1
+Release: 95%{?dist}.6
 License: GPLv2+
 Source: %{git0}/archive/%{commit0}/%{name}-%{shortcommit0}.tar.gz
 Source29: %{git1}/archive/%{commit1}/%{name}-contrib-%{shortcommit1}.tar.gz
@@ -84,6 +84,8 @@ Requires(pre): policycoreutils >= %{POLICYCOREUTILSVER}
 Requires(post): /bin/awk /usr/bin/sha512sum
 Requires: rpm-plugin-selinux
 
+# CIQ Note:  Epoch gets around the version-too-low issue without conflicting with upstream version numbers
+Epoch: 1
 
 %description 
 SELinux Base package for SELinux Reference Policy - modular.
@@ -724,8 +726,9 @@ exit 0
 %endif
 
 %changelog
-* Fri Dec 01 2023 Skip Grube <sgrube@ciq.com> - 3.14.3-96.1
+* Fri Dec 01 2023 Skip Grube <sgrube@ciq.com> - 3.14.3-95.6
 - Add upstream patch to fix iptables /sys/fs/cgroup denial issue
+- Add epoch "1:" to fix dist tag / version order issue
 
 * Mon Aug 22 2022 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-95.4
 - rebuild
