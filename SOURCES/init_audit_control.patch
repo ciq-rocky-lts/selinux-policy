@@ -1,0 +1,28 @@
+From 53710b6d1b141a4c07e737f11ca6855252829a5b Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Tue, 27 Jun 2023 18:32:40 +0200
+Subject: [PATCH] Change init_audit_control default value to true
+
+Systemd attempts to use audit fd to check if it is running in the
+initial namespace as kernel does not have support for audit outside
+initial namespace, so the existing init_audit_control tunable needs
+to change its default value to true.
+
+Resolves: rhbz#2213571
+---
+ policy/modules/system/init.te | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/policy/modules/system/init.te b/policy/modules/system/init.te
+index 74882174db..91d53c6886 100644
+--- a/policy/modules/system/init.te
++++ b/policy/modules/system/init.te
+@@ -56,7 +56,7 @@ gen_tunable(init_create_dirs, true)
+ ## Allow init audit_control capability
+ ## </p>
+ ## </desc>
+-gen_tunable(init_audit_control, false)
++gen_tunable(init_audit_control, true)
+ 
+ # used for direct running of init scripts
+ # by admin domains
